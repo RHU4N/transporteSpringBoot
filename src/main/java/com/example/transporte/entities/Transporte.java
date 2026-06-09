@@ -2,6 +2,8 @@ package com.example.transporte.entities;
 
 import jakarta.persistence.*;
 
+import java.math.BigDecimal;
+
 @Entity
 public class Transporte {
     @Id
@@ -18,12 +20,12 @@ public class Transporte {
     private  int capacidade;
 
     @Column(nullable = false)
-    private  double valor;
+    private BigDecimal valor;
 
     public Transporte() {
     }
 
-    public Transporte(long id, String nome, String tipo, int capacidade, double valor) {
+    public Transporte(long id, String nome, String tipo, int capacidade, BigDecimal valor) {
         this.id = id;
         this.nome = nome;
         this.tipo = tipo;
@@ -31,7 +33,7 @@ public class Transporte {
         this.valor = valor;
     }
 
-    public Transporte(String nome, String tipo, int capacidade, double valor) {
+    public Transporte(String nome, String tipo, int capacidade, BigDecimal valor) {
         this.nome = nome;
         this.tipo = tipo;
         this.capacidade = capacidade;
@@ -70,11 +72,11 @@ public class Transporte {
         this.capacidade = capacidade;
     }
 
-    public double getValor() {
+    public BigDecimal getValor() {
         return valor;
     }
 
-    public void setValor(double valor) {
+    public void setValor(BigDecimal valor) {
         this.valor = valor;
     }
 }
